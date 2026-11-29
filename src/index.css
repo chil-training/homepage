@@ -1,6 +1,21 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Sponsor logo strip: one slow, continuous leftward scroll. The strip renders
+   two identical rows side by side, so -50% lands exactly back at the start. */
+@theme {
+  --animate-sponsors-marquee: sponsors-marquee 45s linear infinite;
+
+  @keyframes sponsors-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

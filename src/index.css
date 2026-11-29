@@ -1,9 +1,32 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Sponsor logo strip: one slow, continuous leftward scroll. The strip renders
-   two identical rows side by side, so -50% lands exactly back at the start. */
+/* University of Liverpool palette. Tokens are prefixed `uol-` so it is clear
+   they are brand colours, not Tailwind defaults: navy is the dominant colour,
+   white/mist/stone carry the page, yellow and pink are the only accents. */
 @theme {
+  --font-sans: "Poppins", Arial, Helvetica, sans-serif;
+
+  --color-uol-blue: #212B58;
+  --color-uol-blue-deep: #171F42;
+  --color-uol-charcoal: #333F48;
+  --color-uol-stone: #DBDBD3;
+  --color-uol-mist: #F6F6F4;
+  --color-uol-grey: #8D9695;
+  --color-uol-ink: #212A30;
+  --color-uol-yellow: #FFD100;
+  --color-uol-yellow-deep: #E8BE00;
+  --color-uol-pink: #EF426F;
+  --color-uol-dark-green: #2F6353;
+  --color-uol-teal: #00A689;
+  --color-uol-burgundy: #4A3041;
+  --color-uol-orange: #EA704B;
+  --color-uol-green: #4BA834;
+  --color-uol-sky: #009CDD;
+
+  /* Sponsor logo strip: one slow, continuous leftward scroll. The strip
+     renders two identical rows side by side, so -50% lands exactly back at
+     the start. */
   --animate-sponsors-marquee: sponsors-marquee 45s linear infinite;
 
   @keyframes sponsors-marquee {
@@ -16,20 +39,38 @@
   }
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: var(--color-uol-ink);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+
+  /* Flat brand focus treatment; dark bands override the colour with
+     `focus-visible:outline-uol-yellow`. */
+  :focus-visible {
+    outline: 3px solid var(--color-uol-blue);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-uol-yellow);
+    color: var(--color-uol-blue);
+  }
 }
 
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Poppins, Arial, Helvetica, sans-serif;
-  min-height: 100vh;
-  min-height: --webkit-fill-available;
+/* Long-form markdown keeps the brand palette instead of Tailwind's slate. */
+.prose {
+  --tw-prose-body: var(--color-uol-ink);
+  --tw-prose-headings: var(--color-uol-blue);
+  --tw-prose-links: var(--color-uol-blue);
+  --tw-prose-bold: var(--color-uol-ink);
+  --tw-prose-quotes: var(--color-uol-charcoal);
+  --tw-prose-bullets: var(--color-uol-blue);
+  --tw-prose-counters: var(--color-uol-blue);
+  --tw-prose-hr: var(--color-uol-stone);
+  --tw-prose-th-borders: var(--color-uol-stone);
+  --tw-prose-td-borders: var(--color-uol-stone);
 }

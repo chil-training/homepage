@@ -9,6 +9,7 @@ import {
   doc,
 } from "firebase/firestore";
 import Link from "next/link";
+import Markdown from "react-markdown";
 
 // ---------------------------------------------------------------------------
 // Shared helpers
@@ -16,25 +17,25 @@ import Link from "next/link";
 
 const Input = ({ label, value, onChange, placeholder, type = "text", disabled = false }) => (
   <div className="flex flex-col gap-1">
-    <label className="text-sm font-semibold text-gray-700">{label}</label>
+    <label className="text-sm font-semibold text-uol-charcoal">{label}</label>
     <input
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       disabled={disabled}
-      className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 disabled:bg-gray-100 disabled:text-gray-500"
+      className="border border-uol-stone bg-white px-3 py-2 text-sm text-uol-ink placeholder:text-uol-grey focus:border-uol-blue disabled:border-uol-stone disabled:bg-uol-mist disabled:text-uol-grey"
     />
   </div>
 );
 
 const Select = ({ label, value, onChange, options }) => (
   <div className="flex flex-col gap-1">
-    <label className="text-sm font-semibold text-gray-700">{label}</label>
+    <label className="text-sm font-semibold text-uol-charcoal">{label}</label>
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500"
+      className="border border-uol-stone bg-white px-3 py-2 text-sm text-uol-ink placeholder:text-uol-grey focus:border-uol-blue"
     >
       {options.map((option) => (
         <option key={option} value={option}>{option}</option>
@@ -49,34 +50,34 @@ const Checkbox = ({ label, checked, onChange, hint }) => (
       type="checkbox"
       checked={checked}
       onChange={(e) => onChange(e.target.checked)}
-      className="mt-1 h-4 w-4 rounded border-gray-300"
+      className="mt-1 h-4 w-4 accent-uol-blue"
     />
     <span>
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
-      {hint && <span className="block text-xs text-gray-500">{hint}</span>}
+      <span className="text-sm font-semibold text-uol-charcoal">{label}</span>
+      {hint && <span className="block text-xs text-uol-grey">{hint}</span>}
     </span>
   </label>
 );
 
 const Textarea = ({ label, value, onChange, placeholder, rows = 4 }) => (
   <div className="flex flex-col gap-1">
-    <label className="text-sm font-semibold text-gray-700">{label}</label>
+    <label className="text-sm font-semibold text-uol-charcoal">{label}</label>
     <textarea
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
       rows={rows}
-      className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 font-mono"
+      className="border border-uol-stone bg-white px-3 py-2 text-sm text-uol-ink placeholder:text-uol-grey focus:border-uol-blue font-mono"
     />
   </div>
 );
 
 const Btn = ({ onClick, children, variant = "primary", disabled = false, type = "button" }) => {
-  const base = "px-4 py-2 rounded-md text-sm font-semibold transition-colors disabled:opacity-50";
+  const base = "px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50";
   const variants = {
-    primary: "bg-slate-800 text-white hover:bg-slate-700",
-    danger: "bg-red-600 text-white hover:bg-red-500",
-    ghost: "bg-gray-100 text-gray-800 hover:bg-gray-200",
+    primary: "bg-uol-blue text-white hover:bg-uol-blue-deep",
+    danger: "bg-uol-burgundy text-white hover:bg-uol-charcoal",
+    ghost: "border border-uol-stone bg-white text-uol-charcoal hover:border-uol-charcoal",
   };
   return (
     <button type={type} onClick={onClick} disabled={disabled} className={`${base} ${variants[variant]}`}>
@@ -87,17 +88,17 @@ const Btn = ({ onClick, children, variant = "primary", disabled = false, type = 
 
 const SectionHeader = ({ title, onAdd }) => (
   <div className="flex items-center justify-between mb-4">
-    <h2 className="text-xl font-bold text-gray-900">{title}</h2>
+    <h2 className="text-xl font-bold text-uol-blue">{title}</h2>
     {onAdd && <Btn onClick={onAdd}>+ New</Btn>}
   </div>
 );
 
 const Modal = ({ title, onClose, children }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-    <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-      <div className="flex items-center justify-between px-6 py-4 border-b">
-        <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-        <button onClick={onClose} className="text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-uol-blue/60 p-4">
+    <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-uol-stone bg-white">
+      <div className="flex items-center justify-between border-b border-uol-stone px-6 py-4">
+        <h3 className="text-lg font-bold text-uol-blue">{title}</h3>
+        <button onClick={onClose} className="text-xl leading-none text-uol-grey hover:text-uol-blue">&times;</button>
       </div>
       <div className="px-6 py-4">{children}</div>
     </div>
@@ -106,7 +107,7 @@ const Modal = ({ title, onClose, children }) => (
 
 const ConfirmModal = ({ message, onConfirm, onCancel }) => (
   <Modal title="Confirm Delete" onClose={onCancel}>
-    <p className="text-gray-700 mb-6">{message}</p>
+    <p className="mb-6 text-uol-ink">{message}</p>
     <div className="flex gap-3 justify-end">
       <Btn variant="ghost" onClick={onCancel}>Cancel</Btn>
       <Btn variant="danger" onClick={onConfirm}>Delete</Btn>
@@ -114,12 +115,18 @@ const ConfirmModal = ({ message, onConfirm, onCancel }) => (
   </Modal>
 );
 
+// Preview pane for the markdown editor; reuses react-markdown, which the guide
+// and event pages already render with.
+const MarkdownPreview = ({ content }) => (
+  <Markdown>{content || "*No content yet.*"}</Markdown>
+);
+
 const StatusBanner = ({ status }) => {
   if (!status) return null;
   const styles = status.type === "error"
-    ? "bg-red-50 border border-red-300 text-red-700"
-    : "bg-green-50 border border-green-300 text-green-700";
-  return <div className={`rounded-md px-4 py-2 text-sm mb-4 ${styles}`}>{status.message}</div>;
+    ? "border-l-4 border-uol-pink bg-uol-mist text-uol-burgundy"
+    : "border-l-4 border-uol-green bg-uol-mist text-uol-ink";
+  return <div role="status" className={`mb-4 px-4 py-2 text-sm ${styles}`}>{status.message}</div>;
 };
 
 // ---------------------------------------------------------------------------
@@ -204,18 +211,18 @@ const ThemesTab = () => {
       <SectionHeader title="Themes" onAdd={openCreate} />
 
       {loadingThemes ? (
-        <p className="text-gray-500 text-sm">Loading...</p>
+        <p className="text-sm text-uol-grey">Loading...</p>
       ) : themes.length === 0 ? (
-        <p className="text-gray-500 text-sm">No themes found.</p>
+        <p className="text-sm text-uol-grey">No themes found.</p>
       ) : (
         <div className="grid gap-3">
           {themes.map((theme) => (
-            <div key={theme.id} className="border border-gray-200 rounded-lg p-4 flex items-start justify-between gap-4 bg-white">
+            <div key={theme.id} className="flex items-start justify-between gap-4 border border-uol-stone bg-white p-4">
               <div>
-                <p className="font-semibold text-gray-900">{theme.title}</p>
-                <p className="text-xs text-gray-500 font-mono mt-0.5">ID: {theme.id} · index: {theme.index ?? "—"}</p>
-                {theme.audience && <p className="text-xs text-gray-500 mt-0.5">Audience: {theme.audience}</p>}
-                {theme.description && <p className="text-sm text-gray-600 mt-1 line-clamp-2">{theme.description}</p>}
+                <p className="font-semibold text-uol-blue">{theme.title}</p>
+                <p className="text-xs text-uol-grey font-mono mt-0.5">ID: {theme.id} · index: {theme.index ?? "—"}</p>
+                {theme.audience && <p className="text-xs text-uol-grey mt-0.5">Audience: {theme.audience}</p>}
+                {theme.description && <p className="mt-1 line-clamp-2 text-sm text-uol-charcoal">{theme.description}</p>}
               </div>
               <div className="flex gap-2 shrink-0">
                 <Btn variant="ghost" onClick={() => openEdit(theme)}>Edit</Btn>
@@ -397,14 +404,14 @@ const GuidesTab = () => {
       <StatusBanner status={status} />
       <div className="mb-4 flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <label className="text-sm font-semibold text-gray-700">Theme</label>
+          <label className="text-sm font-semibold text-uol-charcoal">Theme</label>
           {loadingThemes ? (
-            <p className="text-sm text-gray-500">Loading...</p>
+            <p className="text-sm text-uol-grey">Loading...</p>
           ) : (
             <select
               value={selectedTheme}
               onChange={(e) => setSelectedTheme(e.target.value)}
-              className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500"
+              className="border border-uol-stone bg-white px-3 py-2 text-sm text-uol-ink placeholder:text-uol-grey focus:border-uol-blue"
               disabled={themes.length === 0}
             >
               {themes.map((t) => (
@@ -418,24 +425,24 @@ const GuidesTab = () => {
       <SectionHeader title="Guides" onAdd={selectedTheme ? openCreate : undefined} />
 
       {loadingGuides ? (
-        <p className="text-gray-500 text-sm">Loading...</p>
+        <p className="text-sm text-uol-grey">Loading...</p>
       ) : guides.length === 0 ? (
-        <p className="text-gray-500 text-sm">No guides found for this theme.</p>
+        <p className="text-sm text-uol-grey">No guides found for this theme.</p>
       ) : (
         <div className="grid gap-3">
           {guides.map((guide) => (
-            <div key={guide.id} className="border border-gray-200 rounded-lg p-4 flex items-start justify-between gap-4 bg-white">
+            <div key={guide.id} className="flex items-start justify-between gap-4 border border-uol-stone bg-white p-4">
               <div>
-                <p className="font-semibold text-gray-900">{guide.title}</p>
-                <p className="text-xs text-gray-500 font-mono mt-0.5">ID: {guide.id} · index: {guide.index ?? "—"}</p>
-                {guide.videoId && <p className="text-xs text-gray-500 mt-0.5">Video: {guide.videoId}</p>}
-                {guide.description && <p className="text-sm text-gray-600 mt-1 line-clamp-2">{guide.description}</p>}
+                <p className="font-semibold text-uol-blue">{guide.title}</p>
+                <p className="text-xs text-uol-grey font-mono mt-0.5">ID: {guide.id} · index: {guide.index ?? "—"}</p>
+                {guide.videoId && <p className="text-xs text-uol-grey mt-0.5">Video: {guide.videoId}</p>}
+                {guide.description && <p className="mt-1 line-clamp-2 text-sm text-uol-charcoal">{guide.description}</p>}
               </div>
               <div className="flex gap-2 shrink-0">
                 <Link
                   href={`/guide?guideId=${selectedTheme}_${guide.id}`}
                   target="_blank"
-                  className="px-4 py-2 rounded-md text-sm font-semibold bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
+                  className="border border-uol-stone px-4 py-2 text-sm font-semibold text-uol-charcoal transition-colors hover:border-uol-charcoal"
                 >
                   View
                 </Link>
@@ -494,17 +501,17 @@ const GuidesTab = () => {
             />
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-semibold text-gray-700">Markdown Content</label>
+                <label className="text-sm font-semibold text-uol-charcoal">Markdown Content</label>
                 <button
                   type="button"
                   onClick={() => setPreview((p) => !p)}
-                  className="text-xs text-slate-600 underline"
+                  className="text-xs font-semibold text-uol-blue underline underline-offset-4"
                 >
                   {preview ? "Edit" : "Preview"}
                 </button>
               </div>
               {preview ? (
-                <div className="border border-gray-300 rounded-md p-3 min-h-32 prose prose-sm max-w-none overflow-auto bg-gray-50">
+                <div className="prose prose-sm min-h-32 max-w-none overflow-auto border border-uol-stone bg-uol-mist p-3">
                   {/* Dynamic import to avoid adding a dep at the top level only for preview */}
                   <MarkdownPreview content={form.markdown_content} />
                 </div>
@@ -514,7 +521,7 @@ const GuidesTab = () => {
                   onChange={(e) => setForm((f) => ({ ...f, markdown_content: e.target.value }))}
                   rows={12}
                   placeholder="# Guide Title&#10;&#10;Your markdown content here..."
-                  className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-500 font-mono"
+                  className="border border-uol-stone bg-white px-3 py-2 text-sm text-uol-ink placeholder:text-uol-grey focus:border-uol-blue font-mono"
                 />
               )}
             </div>
@@ -537,12 +544,6 @@ const GuidesTab = () => {
   );
 };
 
-// Lazy markdown preview — reuses react-markdown already in the project
-import Markdown from "react-markdown";
-const MarkdownPreview = ({ content }) => (
-  <Markdown>{content || "*No content yet.*"}</Markdown>
-);
-
 // ---------------------------------------------------------------------------
 // Main Admin page
 // ---------------------------------------------------------------------------
@@ -558,41 +559,41 @@ const Admin = () => {
 
   if (!user) {
     return (
-      <div className="py-32 container mx-auto px-4">
-        <p>Please <Link href="/auth/login" className="underline text-blue-700">log in</Link> to access the admin panel.</p>
+      <div className="mx-auto max-w-6xl px-4 py-28">
+        <p className="text-uol-charcoal">Please <Link href="/auth/login" className="font-semibold text-uol-blue underline underline-offset-4">log in</Link> to access the admin panel.</p>
       </div>
     );
   }
 
   if (!userMeta) {
-    return <div className="py-32 container mx-auto px-4"><p>Loading...</p></div>;
+    return <div className="mx-auto max-w-6xl px-4 py-28"><p>Loading...</p></div>;
   }
 
   if (!userMeta.admin) {
     return (
-      <div className="py-32 container mx-auto px-4">
-        <p className="text-red-600 font-semibold">Access denied. Admin privileges required.</p>
+      <div className="mx-auto max-w-6xl px-4 py-28">
+        <p className="border-l-4 border-uol-pink bg-uol-mist px-4 py-3 font-semibold text-uol-burgundy">Access denied. Admin privileges required.</p>
       </div>
     );
   }
 
   return (
-    <div className="py-32 container mx-auto px-4">
+    <div className="mx-auto max-w-6xl px-4 py-28">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900">Admin Panel</h1>
-        <p className="text-gray-500 mt-1 text-sm">Manage themes and guides directly in the browser.</p>
+        <h1 className="text-4xl font-bold text-uol-blue">Admin Panel</h1>
+        <p className="mt-1 text-sm text-uol-grey">Manage themes and guides directly in the browser.</p>
       </div>
 
       {/* Tab bar */}
-      <div className="flex gap-1 border-b border-gray-200 mb-8">
+      <div className="mb-8 flex gap-1 border-b border-uol-stone">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-2.5 text-sm font-semibold rounded-t-md transition-colors ${
+            className={`px-5 py-2.5 text-sm font-semibold transition-colors ${
               activeTab === tab.id
-                ? "bg-white border border-b-white border-gray-200 text-slate-900 -mb-px"
-                : "text-gray-500 hover:text-gray-800"
+                ? "-mb-px border border-uol-stone border-b-white bg-white text-uol-blue"
+                : "text-uol-charcoal hover:text-uol-blue"
             }`}
           >
             {tab.label}

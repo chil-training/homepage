@@ -32,20 +32,24 @@ const TrainingApp = () => {
 
     if (error) {
         return (
-            <div className="py-32 container mx-auto px-4">
-                <p className="text-red-600">{error}</p>
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="border-l-4 border-uol-pink bg-uol-mist px-4 py-3 text-uol-burgundy">{error}</p>
             </div>
         );
     } else if (userMeta && themes) {
         return (
-            <div className="py-32 container mx-auto">
+            <div className="mx-auto max-w-7xl py-28">
                 {themes.length > 0
                     ? <ThemesLayout themes={themes} />
-                    : <p>No themes are available yet.</p>}
+                    : <p className="text-uol-charcoal">No themes are available yet.</p>}
             </div>
         )
     } else {
-        return <p>Loading...</p>;
+        return (
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="text-uol-charcoal">Loading...</p>
+            </div>
+        );
     }
 }
 

@@ -79,7 +79,7 @@ Public CHIL events are **not** a Firestore collection — see "Public events are
 
 `themes.index` drives ordering; **index 0 is the "primary" theme** given hero treatment by `ThemesLayout`.
 
-`hackathonChallenges` must allow unauthenticated reads or `/challenges` builds with zero challenge pages (see "Build-time Firestore reads" — a denied read degrades to an empty `getStaticPaths` list, not a build failure). Challenge colours are stored as an accent **name** (`rose`, `sky`, …) resolved through the static map in `src/data/challengeAccents.js` — never as class strings, because Tailwind only ships classes it finds written out in source, and a class name built from a database value would be missing from the CSS.
+`hackathonChallenges` must allow unauthenticated reads or `/challenges` builds with zero challenge pages (see "Build-time Firestore reads" — a denied read degrades to an empty `getStaticPaths` list, not a build failure). Challenge colours are stored as an accent **name** (`pink`, `teal`, …) resolved through the static map in `src/data/challengeAccents.js` — never as class strings, because Tailwind only ships classes it finds written out in source, and a class name built from a database value would be missing from the CSS.
 
 ### Underscore-joined slugs
 
@@ -104,6 +104,21 @@ Note the singular/plural distinction: **`/event` is the authenticated training e
 `src/routes/Admin.jsx` is a single ~700-line file holding its own mini UI kit (`Input`, `Select`, `Checkbox`, `Textarea`, `Btn`, `Modal`, `ConfirmModal`, `StatusBanner`) plus `ThemesTab` and `GuidesTab`. Each tab is a self-contained CRUD form writing directly to Firestore with `setDoc(..., { merge: true })` and `deleteDoc`. Deletes are **not** recursive — deleting a theme leaves its `guides` subcollection orphaned.
 
 Challenges are not edited in the admin panel; the public `hackathonChallenges` collection is managed separately (see `FIREBASE_HACKATHON_CHALLENGES.md`).
+
+## Styling
+
+The site follows the University of Liverpool brand guidelines and the tokens for it live in `src/index.css` under `@theme`. Use them rather than raw Tailwind palette classes:
+
+| Token | Use |
+| --- | --- |
+| `uol-blue` (`#212B58`) | Dominant colour: nav, page headers, footer, primary buttons, headings |
+| `uol-blue-deep` | Hover state for navy buttons and panels |
+| `uol-mist` / `uol-stone` | Alternating light bands / 1px borders |
+| `uol-charcoal` / `uol-ink` / `uol-grey` | Secondary text / body text / captions only |
+| `uol-yellow` | The call-to-action accent — buttons on navy, eyebrows on dark bands |
+| `uol-pink`, `uol-teal`, `uol-sky`, `uol-orange`, `uol-green`, `uol-dark-green`, `uol-burgundy` | Colour-coding only (challenge/event accents), never small text |
+
+Rules the brand imposes: Poppins (self-hosted via `@fontsource/poppins`, imported in `_app.jsx`) at 400/500/600/700; flat design — no gradients, no drop shadows, square corners (so `rounded-*` and `shadow-*` should not appear); one dominant colour plus at most two accents; page bands alternate white → mist → navy; white text is only for navy, charcoal, burgundy and dark-green backgrounds (teal, sky, pink, orange, green and grey are under 4.5:1 on white, so they are used as graphics — e.g. the 4px accent rule in `challengeAccents.js` — or large bold text, never body copy).
 
 ## Deployment
 

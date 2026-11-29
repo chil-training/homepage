@@ -12,14 +12,14 @@ const HomeHero = ({ events, challenges, loggedIn }) => {
       {loggedIn && (
         <Link
           href="/training/"
-          className="mt-16 block w-full bg-cyan-300 px-4 py-3 text-center font-semibold text-slate-950 transition hover:bg-cyan-200"
+          className="mt-16 block w-full bg-uol-mist px-4 py-3 text-center text-sm font-semibold text-uol-blue transition-colors hover:bg-uol-stone"
         >
           Looking for your training? <span className="underline">Click here</span>
         </Link>
       )}
-      <section className={`w-full bg-gradient-to-tr from-blue-900 to-purple-950 px-4 pb-20 ${loggedIn ? "pt-16" : "pt-36"}`}>
+      <section className={`w-full bg-uol-blue px-4 pb-20 text-white ${loggedIn ? "pt-16" : "pt-36"}`}>
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-wrap items-center justify-start gap-6 sm:gap-8">
+          <div className="mb-14 flex flex-wrap items-center gap-6 sm:gap-10">
             <img
               src="/images/uol.png"
               alt="University of Liverpool"
@@ -36,36 +36,36 @@ const HomeHero = ({ events, challenges, loggedIn }) => {
               className="h-7 w-auto max-w-[45%] object-contain sm:h-8"
             />
           </div>
-          <div className="flex flex-col justify-center">
-            <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Civic Health Innovation Labs</p>
-            <h1 className="text-5xl font-bold text-white md:text-7xl">Data Action Accelerator</h1>
-            <p className="mt-5 max-w-2xl text-xl leading-relaxed text-slate-100">Building practical health and life sciences solutions with Liverpool City Region communities.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a href="#upcoming-events" className="inline-flex rounded-lg bg-cyan-300 px-6 py-3 font-bold text-slate-950 transition hover:bg-cyan-200">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-uol-yellow">Civic Health Innovation Labs</p>
+            <h1 className="text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">Data Action Accelerator</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">Building practical health and life sciences solutions with Liverpool City Region communities.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#upcoming-events" className="bg-uol-yellow px-6 py-3 font-semibold text-uol-blue transition-colors hover:bg-uol-yellow-deep focus-visible:outline-white">
                 See our upcoming events
               </a>
-              <a href="#training" className="inline-flex rounded-lg border border-white/30 px-6 py-3 font-bold text-white transition hover:bg-white/10">
+              <a href="#training" className="border border-white/50 px-6 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-uol-blue focus-visible:outline-white">
                 See our training
               </a>
             </div>
           </div>
         </div>
       </section>
-      <main id="upcoming-events" className="scroll-mt-20 bg-slate-50 px-4 py-20">
+      <section id="upcoming-events" className="scroll-mt-20 bg-uol-mist px-4 py-20">
         <section className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">What&apos;s on</p>
-          <h2 className="mt-3 text-4xl font-bold text-slate-950">Upcoming events at CHIL</h2>
-          <p className="mt-4 max-w-3xl text-lg text-slate-600">Join workshops, talks, and collaborative sessions that turn health data into meaningful local action.</p>
-          <div className="mt-8"><UpcomingEvents initialEvents={events} /></div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-blue">What&apos;s on</p>
+          <h2 className="mt-3 text-3xl font-bold leading-tight text-uol-blue sm:text-4xl">Upcoming events at CHIL</h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-uol-charcoal">Join workshops, talks, and collaborative sessions that turn health data into meaningful local action.</p>
+          <div className="mt-10"><UpcomingEvents initialEvents={events} /></div>
         </section>
-      </main>
-      <section id="training" className="scroll-mt-20 w-full bg-slate-900 px-4 py-20">
+      </section>
+      <section id="training" className="scroll-mt-20 w-full bg-uol-blue px-4 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Training gateway</p>
-              <h2 className="mt-3 text-4xl font-bold text-white">Continue your health data training</h2>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-200">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-yellow">Training gateway</p>
+              <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">Continue your health data training</h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/85">
                 {loggedIn
                   ? "Head to your training area to access your courses, themes, and learning events."
                   : "Sign in to access your courses, themes, and learning events."}
@@ -75,7 +75,7 @@ const HomeHero = ({ events, challenges, loggedIn }) => {
               {loggedIn ? (
                 <Link
                   href="/training/"
-                  className="inline-flex rounded-lg bg-cyan-300 px-6 py-3 font-bold text-slate-950 transition hover:bg-cyan-200"
+                  className="inline-flex bg-uol-yellow px-6 py-3 font-semibold text-uol-blue transition-colors hover:bg-uol-yellow-deep focus-visible:outline-white"
                 >
                   Go to my training
                 </Link>
@@ -87,27 +87,27 @@ const HomeHero = ({ events, challenges, loggedIn }) => {
         </div>
       </section>
       {events && events.length > 0 && (
-        <main className="bg-white px-4 py-20">
+        <section className="bg-white px-4 py-20">
           <section className="mx-auto max-w-7xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">All events</p>
-            <h2 className="mt-3 text-4xl font-bold text-slate-950">Every CHIL event</h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate-600">The full calendar, including past events, so nothing is only reachable by clicking through the carousel above.</p>
-            <div className="mt-8"><AllEvents events={events} /></div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-blue">All events</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight text-uol-blue sm:text-4xl">Every CHIL event</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-uol-charcoal">The full calendar, including past events, so nothing is only reachable by clicking through the carousel above.</p>
+            <div className="mt-10"><AllEvents events={events} /></div>
           </section>
-        </main>
+        </section>
       )}
       {challenges && challenges.length > 0 && (
-        <main className="bg-slate-50 px-4 py-20">
+        <section className="bg-uol-mist px-4 py-20">
           <section className="mx-auto max-w-7xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">Hackathon challenges</p>
-            <h2 className="mt-3 text-4xl font-bold text-slate-950">Pick a challenge to take on</h2>
-            <p className="mt-4 max-w-3xl text-lg text-slate-600">Ten health and life sciences problems drawn from Liverpool City Region priorities. Open to undergraduates and the public; no prior health experience needed.</p>
-            <div className="mt-8"><HackathonGrid challenges={challenges} /></div>
-            <Link href="/challenges" className="mt-8 inline-flex rounded-lg bg-slate-900 px-5 py-3 font-bold text-white transition hover:bg-slate-800">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-blue">Hackathon challenges</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight text-uol-blue sm:text-4xl">Pick a challenge to take on</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-uol-charcoal">Ten health and life sciences problems drawn from Liverpool City Region priorities. Open to undergraduates and the public; no prior health experience needed.</p>
+            <div className="mt-10"><HackathonGrid challenges={challenges} /></div>
+            <Link href="/challenges" className="mt-10 inline-flex bg-uol-blue px-5 py-3 font-semibold text-white transition-colors hover:bg-uol-blue-deep">
               See all challenges
             </Link>
           </section>
-        </main>
+        </section>
       )}
       <Sponsors />
       <Footer />

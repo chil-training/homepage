@@ -9,8 +9,8 @@ import CPDTrainingCard from "../components/CPDTrainingCard";
 
 const Detail = ({ term, children }) => (
     <div>
-        <dt className="text-xs font-semibold uppercase text-gray-500">{term}</dt>
-        <dd className="mt-1 text-gray-800">{children}</dd>
+        <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-uol-charcoal">{term}</dt>
+        <dd className="mt-1 text-uol-ink">{children}</dd>
     </div>
 );
 
@@ -23,8 +23,8 @@ const Event = () => {
     const [eventData, setEventData] = useState(null);
     const [missing, setMissing] = useState(false);
 
-    const fetchEventData = async (event_id) => {
-        const docRef = doc(db, "events", event_id);
+    const fetchEventData = async (eventId) => {
+        const docRef = doc(db, "events", eventId);
         const docSnap = await getDoc(docRef);
 
         if (docSnap.exists()) {
@@ -42,33 +42,33 @@ const Event = () => {
 
     if (!user) {
         return (
-            <div className="py-32 container mx-auto px-4">
-                <p>Please <Link href="/auth/login" className="underline text-blue-700">log in</Link> to view this content.</p>
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="text-uol-charcoal">Please <Link href="/auth/login" className="font-semibold text-uol-blue underline underline-offset-4">log in</Link> to view this content.</p>
             </div>
         )
     }
 
     if (missing) {
         return (
-            <div className="py-32 container mx-auto px-4">
-                <p>This event could not be found. <Link href="/training" className="underline text-blue-700">Back to your training</Link>.</p>
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="text-uol-charcoal">This event could not be found. <Link href="/training" className="font-semibold text-uol-blue underline underline-offset-4">Back to your training</Link>.</p>
             </div>
         )
     }
 
     if (!eventData) {
-        return <div className="py-32 container mx-auto px-4"><p>Loading...</p></div>;
+        return <div className="mx-auto max-w-7xl px-4 py-28"><p className="text-uol-charcoal">Loading...</p></div>;
     }
 
     return (
-        <div className="py-32 container mx-auto px-4">
-            <Link href="/training" className="text-sm font-semibold text-blue-700 hover:underline">← Back to your training</Link>
-            <h1 className="mt-6 text-5xl font-bold text-gray-900">{eventData.title}</h1>
+        <div className="mx-auto max-w-7xl px-4 py-28">
+            <Link href="/training" className="text-sm font-semibold text-uol-blue underline-offset-4 hover:underline">← Back to your training</Link>
+            <h1 className="mt-6 text-4xl font-bold leading-tight text-uol-blue sm:text-5xl">{eventData.title}</h1>
             {eventData.description && (
-                <p className="mt-4 max-w-3xl text-lg text-gray-600 leading-relaxed whitespace-pre-line">{eventData.description}</p>
+                <p className="mt-4 max-w-4xl whitespace-pre-line text-lg leading-relaxed text-uol-charcoal">{eventData.description}</p>
             )}
 
-            <dl className="mt-8 grid gap-6 border-y border-gray-200 py-6 sm:grid-cols-3">
+            <dl className="mt-8 grid gap-6 border-y border-uol-stone py-6 sm:grid-cols-3">
                 {eventData.when && <Detail term="When">{eventData.when}</Detail>}
                 {eventData.location && <Detail term="Where">{eventData.location}</Detail>}
                 {eventData.audience && <Detail term="Who">{eventData.audience}</Detail>}
@@ -79,14 +79,14 @@ const Event = () => {
                     href={eventData.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 inline-flex rounded-lg bg-slate-900 px-6 py-3 font-semibold text-white transition hover:bg-slate-800"
+                    className="mt-8 inline-flex bg-uol-blue px-6 py-3 font-semibold text-white transition-colors hover:bg-uol-blue-deep"
                 >
                     Register for this event
                 </a>
             )}
 
             {eventData.markdown_content && (
-                <div className="mt-10 w-full max-w-full prose prose-lg prose-slate prose-headings:font-bold prose-a:text-blue-600 prose-img:rounded-lg">
+                <div className="prose prose-lg mt-10 w-full max-w-none prose-headings:font-bold xl:prose-xl">
                     <Markdown>{eventData.markdown_content}</Markdown>
                 </div>
             )}

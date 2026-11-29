@@ -8,8 +8,8 @@ const Training = () => {
 
     if (!user) {
         return (
-            <div className="py-32 container mx-auto px-4">
-                <p>Please <Link href="/auth/login" className="underline text-blue-700">log in</Link> to access your training.</p>
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="text-uol-charcoal">Please <Link href="/auth/login" className="font-semibold text-uol-blue underline underline-offset-4">log in</Link> to access your training.</p>
             </div>
         );
     }

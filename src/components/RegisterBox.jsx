@@ -5,6 +5,7 @@ import { setDoc, doc, serverTimestamp } from "firebase/firestore";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { AuthContext } from "../context/AuthContext";
+import { fieldClass, labelClass, formErrorClass, submitButtonClass, formLinkClass } from "../styles/form";
 
 export default function RegisterBox() {
 
@@ -74,66 +75,70 @@ export default function RegisterBox() {
 
 
     return (
-        <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
-            <h1 className="font-extrabold text-2xl text-center mb-6">
-                Register for the CHIL Training Platform
+        <div className="w-full max-w-md border border-uol-stone bg-white p-8 text-uol-ink">
+            <h1 className="text-2xl font-bold leading-tight text-uol-blue">
+                Register for CHIL Training
             </h1>
-            {error && <p className="text-red-500 text-center mb-4">{error}</p>}
-            <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+            {error && (
+                <div role="alert" className={formErrorClass}>
+                    {error}
+                </div>
+            )}
+            <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
                 <div>
-                    <label htmlFor="register-email">Email</label>
+                    <label htmlFor="register-email" className={labelClass}>Email</label>
                     <input
                         id="register-email"
                         name="email"
                         type="email"
-                        placeholder="Email"
-                        className="p-3 w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+                        placeholder="you@example.com"
+                        className={fieldClass}
                         autoComplete="email"
                         required
                     />
                 </div>
                 <div>
-                    <label htmlFor="register-password">Password</label>
+                    <label htmlFor="register-password" className={labelClass}>Password</label>
                     <input
                         id="register-password"
                         name="password"
                         type="password"
-                        placeholder="Password"
-                        className="p-3 w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+                        placeholder="At least 6 characters"
+                        className={fieldClass}
                         autoComplete="new-password"
                         minLength={6}
                         required
                     />
                 </div>
                 <div>
-                    <label htmlFor="register-nickname">What would you like us to call you?</label>
+                    <label htmlFor="register-nickname" className={labelClass}>What would you like us to call you?</label>
                     <input
                         id="register-nickname"
                         name="nickname"
                         type="text"
                         placeholder="Nickname"
-                        className="p-3 w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+                        className={fieldClass}
                         autoComplete="off"
                         required
                     />
                 </div>
                 <div>
-                    <label htmlFor="role">Role</label>
+                    <label htmlFor="role" className={labelClass}>Role</label>
                     <input
                         id="role"
                         name="role"
                         type="text"
                         placeholder="Role"
-                        className="p-3 w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
+                        className={fieldClass}
                         autoComplete="organization-title"
                     />
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                    <label className="flex items-center gap-2">
+                    <label className="flex items-center gap-2 text-sm text-uol-charcoal">
                         <input
                             name="is_hcp_uk"
                             type="checkbox"
-                            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-400"
+                            className="h-4 w-4 accent-uol-blue"
                         />
                         <span>I am a Health Care Professional based in the UK</span>
                     </label>
@@ -142,29 +147,26 @@ export default function RegisterBox() {
                             type="button"
                             aria-label="Why we ask for this information"
                             aria-describedby="register-hcp-info"
-                            className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-300 text-sm font-semibold text-gray-500 transition hover:border-blue-400 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="flex h-6 w-6 items-center justify-center border border-uol-stone text-sm font-semibold text-uol-charcoal transition-colors hover:border-uol-blue hover:text-uol-blue"
                         >
                             ?
                         </button>
                         <div
                             id="register-hcp-info"
                             role="tooltip"
-                            className="pointer-events-none absolute right-0 top-full z-10 mt-2 w-64 rounded-lg bg-gray-900 px-3 py-2 text-xs font-normal leading-relaxed text-white opacity-0 shadow-xl transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+                            className="pointer-events-none absolute right-0 top-full z-10 mt-2 w-64 bg-uol-blue px-3 py-2 text-xs font-normal leading-relaxed text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
                         >
                             We collect this information to track who is using the platform, so we can better design content for the future.
-                            <span className="absolute bottom-full right-2.5 border-4 border-transparent border-b-gray-900" />
+                            <span className="absolute bottom-full right-2.5 border-4 border-transparent border-b-uol-blue" />
                         </div>
                     </div>
                 </div>
-                <button
-                    type="submit"
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold p-3 rounded-lg transition"
-                >
+                <button type="submit" className={`mt-2 ${submitButtonClass}`}>
                     Register
                 </button>
             </form>
-            <div className="mt-4 text-center text-sm text-gray-500">
-                Already have an account? <Link href="/auth/login" className="text-blue-600 hover:underline">Log in</Link>
+            <div className="mt-5 text-sm text-uol-charcoal">
+                 Already have an account? <Link href="/auth/login" className={formLinkClass}>Log in</Link>
             </div>
         </div>
     )

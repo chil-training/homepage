@@ -34,15 +34,15 @@ export default function ChallengesPage({ challenges }) {
         {challenges.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />}
       </Head>
       <Navbar />
-      <main className="bg-slate-50 px-4 pb-20 pt-36">
+      <main className="bg-uol-mist px-4 pb-20 pt-36">
         <section className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-700">Hackathon challenges</p>
-          <h1 className="mt-3 text-4xl font-bold text-slate-950 md:text-6xl">Pick a challenge to take on</h1>
-          <p className="mt-4 max-w-3xl text-lg text-slate-600">{description} Open to undergraduates and the public; no prior health experience needed.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-blue">Hackathon challenges</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight text-uol-blue md:text-6xl">Pick a challenge to take on</h1>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-uol-charcoal">{description} Open to undergraduates and the public; no prior health experience needed.</p>
           <div className="mt-10">
             {challenges.length > 0
               ? <HackathonGrid challenges={challenges} />
-              : <p className="text-slate-600">Challenges will be published here shortly.</p>}
+              : <p className="text-uol-charcoal">Challenges will be published here shortly.</p>}
           </div>
         </section>
       </main>

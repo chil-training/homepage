@@ -1,3 +1,7 @@
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-500.css";
+import "@fontsource/poppins/latin-600.css";
+import "@fontsource/poppins/latin-700.css";
 import "../src/index.css";
 import Head from "next/head";
 import { AuthProvider } from "../src/context/AuthContext";
@@ -9,7 +13,7 @@ export default function App({ Component, pageProps }) {
         <title>CHIL Training | Civic Health Innovation Labs</title>
         <meta name="description" content="Training, events, and health innovation challenges from Civic Health Innovation Labs in Liverpool City Region." />
         <meta name="robots" content="index,follow" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#212B58" />
         <link rel="canonical" href="https://chil-training.co.uk" key="canonical" />
       </Head>
       <Component {...pageProps} />

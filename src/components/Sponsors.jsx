@@ -9,6 +9,18 @@ const SPONSORS = [
   { src: "/images/ols-logo-white.png", alt: "OLS", className: "h-16" },
 ];
 
+function SponsorLogo({ sponsor, decorative = false }) {
+  return (
+    <img
+      src={sponsor.src}
+      alt={decorative ? "" : sponsor.alt}
+      loading="lazy"
+      draggable={false}
+      className={`${sponsor.className} w-auto shrink-0 object-contain`}
+    />
+  );
+}
+
 function SponsorRow({ duplicate = false }) {
   return (
     <div
@@ -16,14 +28,7 @@ function SponsorRow({ duplicate = false }) {
       className="flex shrink-0 items-center gap-x-12 pr-12 sm:gap-x-20 sm:pr-20"
     >
       {SPONSORS.map((sponsor) => (
-        <img
-          key={sponsor.src}
-          src={sponsor.src}
-          alt={duplicate ? "" : sponsor.alt}
-          loading="lazy"
-          draggable={false}
-          className={`${sponsor.className} w-auto shrink-0 object-contain`}
-        />
+        <SponsorLogo key={sponsor.src} sponsor={sponsor} decorative={duplicate} />
       ))}
     </div>
   );
@@ -31,15 +36,15 @@ function SponsorRow({ duplicate = false }) {
 
 export default function Sponsors() {
   return (
-    <section className="w-full bg-slate-950 py-16">
+    <section className="w-full bg-uol-charcoal py-16">
       <div className="mx-auto max-w-7xl px-4">
-        <p className="text-center text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">Supported by</p>
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-uol-yellow">Supported by</p>
       </div>
 
       {/* Moving strip: two identical rows scroll left; the duplicate makes the loop seamless. */}
       <div className="group relative mt-10 overflow-hidden motion-reduce:hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-slate-950 to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-slate-950 to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-uol-charcoal to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-uol-charcoal to-transparent sm:w-24" />
         <div className="flex w-max animate-sponsors-marquee items-center group-hover:[animation-play-state:paused]">
           <SponsorRow />
           <SponsorRow duplicate />
@@ -49,14 +54,7 @@ export default function Sponsors() {
       {/* Static fallback for anyone who prefers reduced motion. */}
       <div className="mx-auto mt-10 hidden max-w-7xl flex-wrap items-center justify-center gap-x-16 gap-y-10 px-4 motion-reduce:flex">
         {SPONSORS.map((sponsor) => (
-          <img
-            key={sponsor.src}
-            src={sponsor.src}
-            alt={sponsor.alt}
-            loading="lazy"
-            draggable={false}
-            className={`${sponsor.className} w-auto object-contain`}
-          />
+          <SponsorLogo key={sponsor.src} sponsor={sponsor} />
         ))}
       </div>
     </section>

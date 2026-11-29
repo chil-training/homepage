@@ -18,9 +18,9 @@ const Theme = () => {
     const [themeData, setThemeData] = useState(null);
 
 
-    const fetchThemeData = async (theme_id) => {
+    const fetchThemeData = async (themeId) => {
         // Step 1: Get theme document
-        const docRef = doc(db, "themes", theme_id);
+        const docRef = doc(db, "themes", themeId);
         const docSnap = await getDoc(docRef);
 
         if (docSnap.exists()) {
@@ -31,7 +31,7 @@ const Theme = () => {
             const guideSnap = await getDocs(guideRef);
 
             if (!guideSnap.empty) {
-                const guides = guideSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const guides = guideSnap.docs.map((guideDoc) => ({ id: guideDoc.id, ...guideDoc.data() }));
 
                 // Sort guides by index
                 guides.sort((a, b) => a.index - b.index);
@@ -50,37 +50,42 @@ const Theme = () => {
 
     if (!user) {
         return (
-            <div className="py-32 container mx-auto">
-                <p>Please <Link href="/auth/login" className="underline text-blue-700">log in</Link> to view this content.</p>
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="text-uol-charcoal">Please <Link href="/auth/login" className="font-semibold text-uol-blue underline underline-offset-4">log in</Link> to view this content.</p>
             </div>
         )
     } else if (!themeData) {
-        // TODO: Loading spinner
-        return (<></>)
+        return (
+            <div className="mx-auto max-w-7xl px-4 py-28">
+                <p className="text-uol-charcoal">Loading...</p>
+            </div>
+        )
     } else {
         return (
-            <div className="text-left py-32 container mx-auto">
-                <div className="mb-12">
-                    <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-relaxed mb-4">
+            <div className="mx-auto max-w-7xl px-4 py-28 text-left">
+                <div className="mb-12 max-w-4xl">
+                    <h1 className="text-4xl font-bold leading-tight text-uol-blue sm:text-5xl">
                         {themeData.title}
                     </h1>
-                    <p className="mt-4 text-lg text-gray-600 leading-relaxed whitespace-pre-line">
+                    <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-uol-charcoal">
                         {themeData.description}
                     </p>
                 </div>
-                <h2 className="text-4xl font-bold my-8">Guides</h2>
+                <div className="mb-6 border-b border-uol-stone pb-3">
+                    <h2 className="text-2xl font-bold text-uol-blue">Guides</h2>
+                </div>
                 {
                     guideData && guideData.length > 0 ? (
-                        <div>
-                            <ul className="list-disc list-inside grid grid-cols-1 md:grid-cols-3 gap-4">
-                                {guideData.map((guide, index) => (
-                                    <Link href={`/guide?guideId=${theme_id}_${guide.id}`} key={index}>
+                        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                            {guideData.map((guide, index) => (
+                                <li key={index}>
+                                    <Link href={`/guide?guideId=${theme_id}_${guide.id}`}>
                                         <Card item={guide} />
                                     </Link>
-                                ))}
-                            </ul>
-                        </div>
-                    ) : <p>Loading...</p>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : <p className="text-uol-charcoal">Loading...</p>
                 }
                 <CPDTrainingCard />
             </div>

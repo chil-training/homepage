@@ -1,5 +1,5 @@
 // Event dates arrive in two shapes: a Firestore Timestamp when the browser SDK
-// read them, or an ISO string when getServerSideProps read them over REST.
+// read them, or an ISO string when the build read them over REST.
 // Everything downstream goes through asDate so neither caller has to care.
 
 export function asDate(value) {

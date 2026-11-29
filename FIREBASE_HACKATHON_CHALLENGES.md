@@ -28,12 +28,12 @@ Because the collection is world-readable, never put unpublished internal notes, 
 | `summary` | string | Yes | One or two sentences; shown on the challenge cards and used as the page description |
 | `markdown_content` | string | Recommended | The full brief, in Markdown. Without it the page shows "A full brief for this challenge is coming soon." |
 | `index` | number | Yes | Display order; also sets the "Challenge 01" numbering |
-| `accent` | string | No | Card colour. One of `rose`, `violet`, `red`, `lime`, `sky`, `fuchsia`, `amber`, `teal`, `indigo`, `orange`, `slate`. Defaults to `slate` |
+| `accent` | string | No | Colour-coding rule. One of `blue`, `teal`, `pink`, `orange`, `sky`, `burgundy`, `yellow`, `green`, `darkGreen`, `charcoal`. Defaults to `blue`. Legacy names (`rose`, `violet`, `red`, `lime`, `fuchsia`, `amber`, `indigo`, `slate`) still work through the alias map |
 | `published` | boolean | Yes | `true` to show the challenge; `false` while drafting |
 | `audience` | string | No | e.g. `Open to undergraduates and the public` |
 | `updatedAt` | timestamp | Auto | Set by the admin panel; used as `<lastmod>` in the sitemap |
 
-`accent` is a colour **name**, not a CSS class. The class strings it maps to live in `src/data/challengeAccents.js`; adding a new colour means adding it there too, because Tailwind only includes classes it can find written out in the source.
+`accent` is a colour **name**, not a CSS class. The class strings it maps to live in `src/data/challengeAccents.js`, using the University of Liverpool palette (navy `#212B58`, teal, pink, orange, sky, burgundy, yellow, green, dark green, charcoal). The accent is applied as a 4px graphic rule, never as small text, because several of those colours fall below 4.5:1 against white. Adding a new colour means adding it there too, because Tailwind only includes classes it can find written out in the source.
 
 ## Seeding the original ten challenges
 

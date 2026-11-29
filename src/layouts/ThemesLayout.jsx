@@ -22,10 +22,10 @@ const ThemesLayout = ({ themes }) => {
 
     if (!primary_theme) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
+            <div className="flex min-h-screen items-center justify-center">
                 <div className="text-center">
-                    <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
-                    <p className="text-gray-600 text-lg">Loading training content...</p>
+                    <div className="mb-4 inline-block h-10 w-10 animate-spin rounded-full border-2 border-uol-stone border-b-uol-blue"></div>
+                    <p className="text-lg text-uol-charcoal">Loading training content...</p>
                 </div>
             </div>
         );
@@ -33,19 +33,20 @@ const ThemesLayout = ({ themes }) => {
 
     return (
         <div className="px-4">
-            <div className="mb-12">
-                <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-relaxed mb-4">
-                    Training Themes
+            <div className="mb-12 max-w-3xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-blue">Training</p>
+                <h1 className="mt-3 text-4xl font-bold leading-tight text-uol-blue sm:text-5xl">
+                    Training themes
                 </h1>
-                <p className="mt-4 text-lg text-gray-600 leading-relaxed">
+                <p className="mt-4 text-lg leading-relaxed text-uol-charcoal">
                     Explore all of our health data training themes.
                 </p>
             </div>
 
             <div>
-                <div className="flex items-center mb-6">
-                    <h2 className="text-4xl font-bold text-gray-900">Themes</h2>
-                    <span className="ml-3 px-3 py-1 bg-purple-100 text-purple-700 text-sm font-semibold rounded-full">
+                <div className="mb-6 flex items-center gap-3 border-b border-uol-stone pb-3">
+                    <h2 className="text-2xl font-bold text-uol-blue">Themes</h2>
+                    <span className="border border-uol-stone px-2 py-0.5 text-sm font-semibold text-uol-charcoal">
                         {themes.length}
                     </span>
                 </div>
@@ -56,15 +57,13 @@ const ThemesLayout = ({ themes }) => {
                         href={`/theme?themeId=${primary_theme.id}`}
                         className="block"
                     >
-                        <div className="relative">
-                            <Card item={primary_theme} />
-                        </div>
+                        <Card item={primary_theme} featured />
                     </Link>
                 </div>
 
                 {/* Other Themes */}
                 {other_themes.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                    <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {other_themes.map((theme, index) => (
                             <Link
                                 key={index}

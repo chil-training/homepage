@@ -5,34 +5,16 @@ export default function CPDTrainingCard() {
                 href="https://www.liverpool.ac.uk/population-health/about/health-data-science/courses-and-workshops/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block group"
+                className="group block border border-uol-blue bg-uol-blue p-8 text-white transition-colors hover:bg-uol-blue-deep sm:p-10"
             >
-                <div className="relative bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-500 p-8 text-white overflow-hidden border border-gray-700/50 hover:border-gray-600/70 transform">
-                    {/* Decorative gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                    {/* Decorative corner accent */}
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-transparent rounded-bl-full"></div>
-
-                    {/* Content */}
-                    <div className="relative z-10">
-                        <div className="flex items-start gap-4 mb-4">
-                            {/* Icon */}
-
-                            <div className="flex-1">
-                                <h3 className="text-3xl font-bold mb-2 bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent">
-                                    Continue Your Learning
-                                </h3>
-                            </div>
-                        </div>
-
-                        <p className="text-lg mb-6 text-gray-200 leading-relaxed">
-                            Like this and want to learn more? Explore our CPD courses and workshops to further develop your health data science skills.
-                        </p>
-
-                        <span className="font-bold">View Courses & Workshops</span>
-                    </div>
-                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-uol-yellow">CPD</p>
+                <h3 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl">Continue your learning</h3>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
+                    Like this and want to learn more? Explore our CPD courses and workshops to further develop your health data science skills.
+                </p>
+                <span className="mt-6 inline-flex bg-uol-yellow px-5 py-3 font-semibold text-uol-blue transition-colors group-hover:bg-uol-yellow-deep">
+                    View courses &amp; workshops
+                </span>
             </a>
         </div>
     );

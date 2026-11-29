@@ -8,39 +8,41 @@ const Challenge = ({ challenge, position, related }) => {
 
   return (
     <>
-      <header className={`bg-gradient-to-tr px-4 pb-16 pt-36 text-white ${accent.hero}`}>
-        <div className="mx-auto max-w-5xl">
-          <Link href="/challenges" className="text-sm font-semibold text-white/80 hover:underline">← All hackathon challenges</Link>
-          {position && <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-white/80">Challenge {String(position).padStart(2, "0")}</p>}
-          <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-6xl">{challenge.title}</h1>
-          {challenge.summary && <p className="mt-6 max-w-3xl text-xl leading-relaxed text-white/90">{challenge.summary}</p>}
+      <header className="bg-uol-blue px-4 pb-16 pt-36 text-white">
+        <div className="mx-auto max-w-7xl">
+          <Link href="/challenges" className="text-sm font-semibold text-white/80 hover:text-uol-yellow hover:underline focus-visible:outline-uol-yellow">← All hackathon challenges</Link>
+          <div className={`mt-8 h-1.5 w-16 ${accent.bar}`} aria-hidden="true" />
+          {position && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-uol-yellow">Challenge {String(position).padStart(2, "0")}</p>}
+          <h1 className="mt-3 text-4xl font-bold leading-tight md:text-6xl">{challenge.title}</h1>
+          {challenge.summary && <p className="mt-6 max-w-3xl text-xl leading-relaxed text-white/85">{challenge.summary}</p>}
           {challenge.audience && (
-            <p className="mt-8 inline-flex rounded-full bg-white/15 px-4 py-2 text-sm font-semibold">{challenge.audience}</p>
+            <p className="mt-8 inline-flex border border-white/30 px-4 py-2 text-sm font-semibold">{challenge.audience}</p>
           )}
         </div>
       </header>
 
       <main className="bg-white px-4 py-16">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-7xl">
           {challenge.markdown_content ? (
-            <article className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-a:text-blue-600 prose-img:rounded-lg">
+            <article className="prose prose-lg max-w-none prose-headings:font-bold xl:prose-xl">
               <Markdown>{challenge.markdown_content}</Markdown>
             </article>
           ) : (
-            <p className="text-lg text-slate-600">A full brief for this challenge is coming soon.</p>
+            <p className="text-lg text-uol-charcoal">A full brief for this challenge is coming soon.</p>
           )}
 
           {related && related.length > 0 && (
-            <section className="mt-16 border-t border-slate-200 pt-10">
-              <h2 className="text-2xl font-bold text-slate-900">Other challenges</h2>
+            <section className="mt-16 border-t border-uol-stone pt-10">
+              <h2 className="text-2xl font-bold text-uol-blue">Other challenges</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((item) => {
                   const itemAccent = accentFor(item.accent);
                   return (
                     <Link key={item.id} href={`/challenges/${item.id}`} className="group block">
-                      <article className={`h-full rounded-2xl border p-5 transition group-hover:-translate-y-1 group-hover:shadow-lg ${itemAccent.card}`}>
-                        <h3 className="font-bold text-slate-900">{item.title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.summary}</p>
+                      <article className="relative h-full border border-uol-stone bg-white p-5 transition-colors group-hover:border-uol-blue">
+                        <span className={`absolute inset-x-0 top-0 h-1 ${itemAccent.bar}`} aria-hidden="true" />
+                        <h3 className="font-bold text-uol-blue group-hover:underline">{item.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-uol-charcoal">{item.summary}</p>
                       </article>
                     </Link>
                   );

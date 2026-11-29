@@ -17,21 +17,24 @@ export default function AllEvents({ events }) {
           <li key={event.id}>
             <Link
               href={`/events/${event.id}`}
-              className={`group block h-full rounded-2xl border p-6 shadow-sm transition ${
-                event.isPast ? "opacity-60 grayscale hover:opacity-80 border-slate-200 bg-slate-100" : `hover:-translate-y-1 hover:shadow-lg ${accent.card}`
+              className={`group relative flex h-full flex-col border p-6 transition-colors ${
+                event.isPast
+                  ? "border-uol-stone bg-uol-mist hover:border-uol-grey"
+                  : "border-uol-stone bg-white hover:border-uol-blue"
               }`}
             >
+              <span className={`absolute inset-x-0 top-0 h-1 ${event.isPast ? "bg-uol-stone" : accent.bar}`} aria-hidden="true" />
               <div className="flex flex-wrap items-center gap-2">
-                <p className={`text-sm font-bold uppercase tracking-[0.2em] ${accent.label}`}>{event.eventType || "CHIL event"}</p>
+                <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${event.isPast ? "text-uol-charcoal" : "text-uol-blue"}`}>{event.eventType || "CHIL event"}</p>
                 {event.isPast ? (
-                  <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600">Past event</span>
+                  <span className="border border-uol-stone bg-white px-2 py-0.5 text-xs font-semibold text-uol-charcoal">Past event</span>
                 ) : (
-                  <span className="rounded-full bg-white/70 px-2 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-900/10">Open to all</span>
+                  <span className="border border-uol-blue/30 px-2 py-0.5 text-xs font-semibold text-uol-blue">Open to all</span>
                 )}
               </div>
-              <h3 className="mt-2 text-xl font-bold text-slate-900 group-hover:underline">{event.title}</h3>
-              {event.description && <p className="mt-2 text-sm leading-relaxed text-slate-600">{event.description}</p>}
-              <p className="mt-4 text-sm font-semibold text-slate-700">
+              <h3 className="mt-3 text-xl font-bold leading-tight text-uol-blue group-hover:underline">{event.title}</h3>
+              {event.description && <p className="mt-2 text-sm leading-relaxed text-uol-charcoal">{event.description}</p>}
+              <p className="mt-4 text-sm font-semibold text-uol-charcoal">
                 <time dateTime={event.startAt || undefined}>{formatDateRange(event.startAt, event.endAt)}</time>
                 {" · "}
                 {event.location || "Location to be confirmed"}

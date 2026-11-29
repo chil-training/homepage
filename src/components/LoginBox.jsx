@@ -3,6 +3,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase_config";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { fieldClass, labelClass, formErrorClass, submitButtonClass, formLinkClass } from "../styles/form";
 
 const LoginBox = () => {
 
@@ -28,56 +29,67 @@ const LoginBox = () => {
         }
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        const email = e.target[0].value;
-        const password = e.target[1].value;
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setError(null);
 
-        signInWithEmailAndPassword(auth, email, password)
-            .then((userCredential) => {
-                console.log("User logged in:", userCredential.user);
-                // Send users straight to the training area so all of their
-                // course content is visible after signing in.
-                router.push("/training/")
-            }).catch((error) => {
-                console.error("Login failed:", error);
-                setError(getLoginErrorMessage(error));
-            });
-    }
+        const formData = new FormData(event.currentTarget);
+        const email = formData.get("email");
+        const password = formData.get("password");
+
+        try {
+            // Send users straight to the training area so all of their course
+            // content is visible after signing in.
+            await signInWithEmailAndPassword(auth, email, password);
+            router.push("/training/");
+        } catch (authError) {
+            console.error("Login failed:", authError);
+            setError(getLoginErrorMessage(authError));
+        }
+    };
 
     return (
-        <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
-            <h1 className="font-extrabold text-2xl text-center mb-6">
-                Login to CHIL Training Platform
+        <div className="w-full max-w-md border border-uol-stone bg-white p-8 text-uol-ink">
+            <h1 className="text-2xl font-bold leading-tight text-uol-blue">
+                Login to CHIL Training
             </h1>
-            {error && <div className="bg-red-100 text-red-700 p-3 rounded mb-4 text-center">{error}</div>}
-            <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
-                <input
-                    type="email"
-                    placeholder="Email"
-                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
-                    autoComplete="email"
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="Password"
-                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
-                    autoComplete="current-password"
-                    required
-                />
-                <button
-                    type="submit"
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold p-3 rounded-lg transition"
-                >
+            {error && (
+                <div role="alert" className={formErrorClass}>
+                    {error}
+                </div>
+            )}
+            <form className="mt-6 flex flex-col gap-5" onSubmit={handleSubmit}>
+                <div>
+                    <label htmlFor="login-email" className={labelClass}>Email</label>
+                    <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        className={fieldClass}
+                        autoComplete="email"
+                        required
+                    />
+                </div>
+                <div>
+                    <label htmlFor="login-password" className={labelClass}>Password</label>
+                    <input
+                        id="login-password"
+                        name="password"
+                        type="password"
+                        placeholder="Password"
+                        className={fieldClass}
+                        autoComplete="current-password"
+                        required
+                    />
+                </div>
+                <button type="submit" className={submitButtonClass}>
                     Login
                 </button>
             </form>
-            <div className="mt-4 text-center text-sm text-gray-500">
-                Don&apos;t have an account? <Link href="/auth/register" className="text-blue-600 hover:underline">Sign up</Link>
-            </div>
-            <div className="mt-4 text-center text-sm text-gray-500">
-                Forgot your password? <a href="mailto:hds-training@liverpool.ac.uk" className="text-blue-600 hover:underline">Contact support</a>
+            <div className="mt-5 space-y-2 text-sm text-uol-charcoal">
+                <p>Don&apos;t have an account? <Link href="/auth/register" className={formLinkClass}>Sign up</Link></p>
+                <p>Forgot your password? <a href="mailto:hds-training@liverpool.ac.uk" className={formLinkClass}>Contact support</a></p>
             </div>
         </div>
     )

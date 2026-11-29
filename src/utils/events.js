@@ -1,6 +1,6 @@
-// The rule for what appears on the public site, kept in one place because both
-// the browser (UpcomingEvents) and the server (homepage, sitemap, detail pages)
-// have to agree on it. Documented for editors in FIREBASE_PUBLIC_EVENTS.md.
+// The rule for what appears on the public site, kept in one place because the
+// homepage, sitemap and detail pages all have to agree on it. Documented for
+// editors in FIREBASE_PUBLIC_EVENTS.md.
 
 import { asDate, timeOf } from "./dates.js";
 

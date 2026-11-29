@@ -19,8 +19,8 @@ const Guide = () => {
   // Split slug into theme_id and guide_id
   const [theme_id, guide_id] = typeof guideId === "string" ? guideId.split("_") : [];
 
-  const fetchGuideData = async (theme_id, guide_id) => {
-    const docRef = doc(db, "themes", theme_id, "guides", guide_id);
+  const fetchGuideData = async (themeId, guideId) => {
+    const docRef = doc(db, "themes", themeId, "guides", guideId);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
@@ -38,17 +38,26 @@ const Guide = () => {
   return (
     <div>
       {user && guideData ?
-        <div className="container mx-auto py-32">
-          <h1 className="text-5xl font-bold mb-8">{guideData.title}</h1>
-          <YouTube videoId={guideData.videoId} />
-          <div className="mx-0 my-8 w-full max-w-full prose prose-lg prose-slate prose-headings:font-bold prose-a:text-blue-600 prose-img:rounded-lg">
+        <div className="mx-auto max-w-7xl px-4 py-28">
+          <h1 className="mb-8 text-4xl font-bold leading-tight text-uol-blue sm:text-5xl">{guideData.title}</h1>
+          {guideData.videoId && (
+            <div className="mx-auto mb-10 aspect-video w-full max-w-5xl bg-uol-blue">
+              <YouTube
+                videoId={guideData.videoId}
+                className="h-full w-full"
+                iframeClassName="h-full w-full"
+                opts={{ width: "100%", height: "100%" }}
+              />
+            </div>
+          )}
+          <div className="prose prose-lg my-8 w-full max-w-none prose-headings:font-bold xl:prose-xl">
             <Markdown>{guideData.markdown_content}</Markdown>
           </div>
           <CPDTrainingCard />
         </div>
         :
-        <div className="py-32 container mx-auto px-4">
-          <p>Please <Link href="/auth/login" className="underline text-blue-700">log in</Link> to view this content.</p>
+        <div className="mx-auto max-w-7xl px-4 py-28">
+          <p className="text-uol-charcoal">Please <Link href="/auth/login" className="font-semibold text-uol-blue underline underline-offset-4">log in</Link> to view this content.</p>
         </div>
 
       }

@@ -72,6 +72,7 @@ themes/{theme_id}                          { title, description, long_descriptio
   guides/{guide_id}                        { title, index, videoId, markdown_content }
 events/{event_id}                          { title, description, audience, location, when, link, markdown_content? }
 users/{uid}                                { nickname, is_hcp_uk, role, signed_up_at, admin }
+  progress/{theme_id}                      { guides: { [guide_id]: { watchedAt, title } }, rating?, ratedAt?, certificate?, updatedAt }
 hackathonChallenges/{slug}                 public, world-readable — see FIREBASE_HACKATHON_CHALLENGES.md
 ```
 
@@ -80,6 +81,18 @@ Public CHIL events are **not** a Firestore collection — see "Public events are
 `themes.index` drives ordering; **index 0 is the "primary" theme** given hero treatment by `ThemesLayout`.
 
 `hackathonChallenges` must allow unauthenticated reads or `/challenges` builds with zero challenge pages (see "Build-time Firestore reads" — a denied read degrades to an empty `getStaticPaths` list, not a build failure). Challenge colours are stored as an accent **name** (`pink`, `teal`, …) resolved through the static map in `src/data/challengeAccents.js` — never as class strings, because Tailwind only ships classes it finds written out in source, and a class name built from a database value would be missing from the CSS.
+
+### Video completion, ratings and certificates
+
+Training activity is stored per theme at `users/{uid}/progress/{themeId}` (see the data model above): `guides` is a map of finished guide IDs to `{ watchedAt, title }` (the title is snapshotted so certificates survive later guide edits), and the same document holds the learner's 1–5 `rating` and, once earned, `certificate: { issuedAt, themeTitle }`.
+
+`src/context/ProgressContext.jsx` (mounted inside `AuthProvider` in `pages/_app.jsx`) loads every progress document once and shares it, because the guide page, theme page, account menu and certificates pages all read it. `src/utils/progress.js` holds the pure rules — most importantly `CERTIFICATE_THRESHOLD = 3` — so the UI and the context agree.
+
+- `Guide.jsx` passes `onEnd` to `react-youtube` and calls `recordGuideWatched(theme_id, guide_id, themeTitle)`; the completion and (on the third video) the certificate are written together with a merge, then local state is updated. `Guide.jsx` also reads the theme document so the certificate can snapshot its title. Elsewhere `isGuideWatched` drives the "Watched" pill (`Pill.jsx`) on the guide page and theme cards.
+- `ThemeEvaluation.jsx` (on the theme page) shows completion progress. At three watched videos it also unlocks optional one-to-five star rating (`rateTheme`); the certificate is issued automatically at the threshold, never gated on feedback. If a learner crossed the threshold before this feature existed, the first rating backfills their certificate.
+- Certificates are listed at `/certificates` and rendered at `/certificate?themeId=...`, both linked from the account dropdown in `Navbar.jsx` (which also holds the Admin link).
+
+Certificates are issued client-side, under the same trust model as the rest of the app: the Firestore rules let a learner write their own `progress` documents, so this records completion rather than proving it. Do not treat a certificate as a verified credential without a server-side check.
 
 ### Underscore-joined slugs
 
@@ -152,7 +165,7 @@ Because there's no server, `getServerSideProps`, API routes, and `getStaticPaths
 
 ## SEO conventions
 
-The indexed surface is `/`, `/events`, `/events/*`, `/challenges` and `/challenges/*` (the last four only while `SHOW_HACKATHONS` is on — see "Hackathon launch switch"). Every authenticated route — `/admin`, `/theme`, `/guide`, `/event`, `/auth/*` — sets `<meta name="robots" content="noindex,nofollow" />`. Keep new private routes noindexed.
+The indexed surface is `/`, `/events`, `/events/*`, `/challenges` and `/challenges/*` (the last four only while `SHOW_HACKATHONS` is on — see "Hackathon launch switch"). Every authenticated route — `/admin`, `/theme`, `/guide`, `/event`, `/training`, `/certificates`, `/certificate`, `/auth/*` — sets `<meta name="robots" content="noindex,nofollow" />`. Keep new private routes noindexed.
 
 `scripts/generate-seo-files.js` enumerates the static public paths, then adds a URL per event (from `src/data/events.js`) and per challenge (from Firestore `hackathonChallenges`), with `updatedAt` as `<lastmod>`, and writes `out/sitemap.xml`/`out/robots.txt` after `next build` (see "Deployment"). Event and challenge URLs are only included while `SHOW_HACKATHONS` is on, since the pages themselves 404 otherwise. All canonical/OG/sitemap URLs carry a trailing slash to match `trailingSlash: true`.
 

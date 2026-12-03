@@ -1,11 +1,15 @@
 import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { AuthContext } from "../context/AuthContext";
+import { ProgressContext } from "../context/ProgressContext";
 import { db } from "../firebase_config";
 import { getDoc, getDocs, doc, collection } from "firebase/firestore";
 import Link from "next/link";
 import Card from "../components/Card";
 import CPDTrainingCard from "../components/CPDTrainingCard";
+import Pill from "../components/Pill";
+import ThemeEvaluation from "../components/ThemeEvaluation";
+import { isGuideWatched } from "../utils/progress";
 
 
 const Theme = () => {
@@ -14,6 +18,7 @@ const Theme = () => {
     const theme_id = router.query.themeId;
 
     const { user } = useContext(AuthContext);
+    const { progress } = useContext(ProgressContext);
     const [guideData, setGuideData] = useState(null);
     const [themeData, setThemeData] = useState(null);
 
@@ -80,13 +85,21 @@ const Theme = () => {
                             {guideData.map((guide, index) => (
                                 <li key={index}>
                                     <Link href={`/guide?guideId=${theme_id}_${guide.id}`}>
-                                        <Card item={guide} />
+                                        <Card
+                                            item={guide}
+                                            badge={isGuideWatched(progress[theme_id], guide.id) ? <Pill>Watched</Pill> : null}
+                                        />
                                     </Link>
                                 </li>
                             ))}
                         </ul>
                     ) : <p className="text-uol-charcoal">Loading...</p>
                 }
+                {guideData && (
+                    <div className="mt-12">
+                        <ThemeEvaluation themeId={theme_id} themeTitle={themeData.title} />
+                    </div>
+                )}
                 <CPDTrainingCard />
             </div>
         );

@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import Card from "../components/Card";
 import CPDTrainingCard from "../components/CPDTrainingCard";
+import Pill from "../components/Pill";
 import Link from "next/link";
+import { hasCertificate } from "../utils/progress";
 
-const ThemesLayout = ({ themes }) => {
+const ThemesLayout = ({ themes, progress = {} }) => {
 
     const [primary_theme, setPrimaryTheme] = useState(null);
     const [other_themes, setOtherThemes] = useState([]);
@@ -57,7 +59,11 @@ const ThemesLayout = ({ themes }) => {
                         href={`/theme?themeId=${primary_theme.id}`}
                         className="block"
                     >
-                        <Card item={primary_theme} featured />
+                        <Card
+                            item={primary_theme}
+                            featured
+                            badge={hasCertificate(progress[primary_theme.id]) ? <Pill tone="certificate">Certificate</Pill> : null}
+                        />
                     </Link>
                 </div>
 
@@ -69,7 +75,10 @@ const ThemesLayout = ({ themes }) => {
                                 key={index}
                                 href={`/theme?themeId=${theme.id}`}
                             >
-                                <Card item={theme} />
+                                <Card
+                                    item={theme}
+                                    badge={hasCertificate(progress[theme.id]) ? <Pill tone="certificate">Certificate</Pill> : null}
+                                />
                             </Link>
                         ))}
                     </div>

@@ -11,7 +11,7 @@ export default function App({ Component, pageProps }) {
     <AuthProvider>
       <Head>
         <title>CHIL Training | Civic Health Innovation Labs</title>
-        <meta name="description" content="Training, events, and health innovation challenges from Civic Health Innovation Labs in Liverpool City Region." />
+        <meta name="description" content="Your Health Innovation Learning Hub: training in AI and data science, human-centred design, and applied health innovation from Civic Health Innovation Labs." />
         <meta name="robots" content="index,follow" />
         <meta name="theme-color" content="#212B58" />
         <link rel="canonical" href="https://chil-training.co.uk" key="canonical" />

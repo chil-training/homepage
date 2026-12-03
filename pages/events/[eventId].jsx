@@ -2,6 +2,7 @@ import Head from "next/head";
 import Navbar from "../../src/components/Navbar";
 import PublicEvent from "../../src/routes/PublicEvent";
 import { EVENTS } from "../../src/data/events";
+import { SHOW_HACKATHONS } from "../../src/data/features";
 import { isPastEvent, isPublishedEvent } from "../../src/utils/events";
 
 const siteUrl = "https://chil-training.co.uk";
@@ -45,6 +46,10 @@ export default function PublicEventPage({ event }) {
 }
 
 export async function getStaticPaths() {
+  // No paths are exported while the event series is switched off
+  // (src/data/features.js), so every /events/* URL hits the 404 page.
+  if (!SHOW_HACKATHONS) return { paths: [], fallback: false };
+
   return {
     paths: EVENTS.filter(isPublishedEvent).map((event) => ({ params: { eventId: event.id } })),
     fallback: false,
@@ -52,6 +57,8 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
+  if (!SHOW_HACKATHONS) return { notFound: true };
+
   const event = EVENTS.find((candidate) => candidate.id === params.eventId) || null;
 
   // Unpublished and non-CHIL events must not be reachable by guessing the URL.

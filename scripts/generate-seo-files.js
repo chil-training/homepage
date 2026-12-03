@@ -8,6 +8,7 @@
 
 import { writeFile } from "node:fs/promises";
 import { EVENTS } from "../src/data/events.js";
+import { SHOW_HACKATHONS } from "../src/data/features.js";
 import { selectAllPublishedEvents, selectPublishedChallenges } from "../src/utils/events.js";
 import { fetchPublicCollection } from "../src/utils/firestoreRest.js";
 import { toIsoString } from "../src/utils/dates.js";
@@ -17,21 +18,31 @@ const outDir = "out";
 
 // Authenticated routes (/theme, /guide, /event, /admin) are deliberately
 // absent: they are noindexed and their content is behind a login.
-const staticPaths = ["/", "/events/", "/challenges/", "/auth/login/", "/auth/register/"];
+//
+// The hackathon routes are only listed while they are live; with the switch off
+// (src/data/features.js) those pages export the 404 page, so a sitemap entry
+// would point crawlers at a dead URL.
+const staticPaths = SHOW_HACKATHONS
+  ? ["/", "/events/", "/challenges/", "/auth/login/", "/auth/register/"]
+  : ["/", "/auth/login/", "/auth/register/"];
 
 async function generateSitemap() {
-  const hackathonChallenges = await fetchPublicCollection("hackathonChallenges");
+  const hackathonChallenges = SHOW_HACKATHONS ? await fetchPublicCollection("hackathonChallenges") : [];
 
   const entries = [
     ...staticPaths.map((path) => ({ path })),
-    ...selectAllPublishedEvents(EVENTS).map((event) => ({
-      path: `/events/${event.id}/`,
-      lastmod: toIsoString(event.updatedAt),
-    })),
-    ...selectPublishedChallenges(hackathonChallenges).map((challenge) => ({
-      path: `/challenges/${challenge.id}/`,
-      lastmod: toIsoString(challenge.updatedAt),
-    })),
+    ...(SHOW_HACKATHONS
+      ? selectAllPublishedEvents(EVENTS).map((event) => ({
+          path: `/events/${event.id}/`,
+          lastmod: toIsoString(event.updatedAt),
+        }))
+      : []),
+    ...(SHOW_HACKATHONS
+      ? selectPublishedChallenges(hackathonChallenges).map((challenge) => ({
+          path: `/challenges/${challenge.id}/`,
+          lastmod: toIsoString(challenge.updatedAt),
+        }))
+      : []),
   ];
 
   const body = entries

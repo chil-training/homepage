@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_HACKATHONS } from "../data/features";
 
 const Footer = () => {
     const year = new Date().getFullYear();
@@ -13,8 +14,12 @@ const Footer = () => {
                     </p>
                 </div>
                 <nav className="flex flex-col gap-2 text-sm sm:flex-row sm:gap-8" aria-label="Footer">
-                    <Link href="/events" className="text-white/85 hover:text-uol-yellow focus-visible:outline-uol-yellow">Events</Link>
-                    <Link href="/challenges" className="text-white/85 hover:text-uol-yellow focus-visible:outline-uol-yellow">Challenges</Link>
+                    {SHOW_HACKATHONS && (
+                        <>
+                            <Link href="/events" className="text-white/85 hover:text-uol-yellow focus-visible:outline-uol-yellow">Events</Link>
+                            <Link href="/challenges" className="text-white/85 hover:text-uol-yellow focus-visible:outline-uol-yellow">Challenges</Link>
+                        </>
+                    )}
                     <Link href="/auth/login" className="text-white/85 hover:text-uol-yellow focus-visible:outline-uol-yellow">Training login</Link>
                 </nav>
             </div>

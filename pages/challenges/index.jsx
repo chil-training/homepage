@@ -2,6 +2,7 @@ import Head from "next/head";
 import Navbar from "../../src/components/Navbar";
 import HackathonGrid from "../../src/components/HackathonGrid";
 import { fetchPublicCollection } from "../../src/utils/firestoreRest";
+import { SHOW_HACKATHONS } from "../../src/data/features";
 import { selectPublishedChallenges } from "../../src/utils/events";
 
 const siteUrl = "https://chil-training.co.uk";
@@ -54,5 +55,9 @@ export default function ChallengesPage({ challenges }) {
 // removed in the admin panel won't show up here until the next deploy
 // rebuilds the site.
 export async function getStaticProps() {
+  // Hackathon challenges are switched off until they're ready to launch
+  // (src/data/features.js) — export the 404 page for this route instead.
+  if (!SHOW_HACKATHONS) return { notFound: true };
+
   return { props: { challenges: selectPublishedChallenges(await fetchPublicCollection("hackathonChallenges")) } };
 }

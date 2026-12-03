@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "../context/AuthContext";
+import { ProgressContext } from "../context/ProgressContext";
 import { db } from "../firebase_config";
 import { getDocs, collection } from "firebase/firestore";
 import ThemesLayout from "../layouts/ThemesLayout";
@@ -10,6 +11,7 @@ const TrainingApp = () => {
     const [themes, setThemes] = useState(null);
     const [error, setError] = useState(null);
     const { userMeta } = useContext(AuthContext);
+    const { progress } = useContext(ProgressContext);
 
     const fetchThemes = async () => {
         try {
@@ -40,7 +42,7 @@ const TrainingApp = () => {
         return (
             <div className="mx-auto max-w-7xl py-28">
                 {themes.length > 0
-                    ? <ThemesLayout themes={themes} />
+                    ? <ThemesLayout themes={themes} progress={progress} />
                     : <p className="text-uol-charcoal">No themes are available yet.</p>}
             </div>
         )

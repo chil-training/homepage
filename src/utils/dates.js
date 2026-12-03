@@ -24,6 +24,17 @@ export function formatDate(value) {
   }).format(date);
 }
 
+// Date without a time, for certificate issue dates.
+export function formatDay(value) {
+  const date = asDate(value);
+  if (!date) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
+
 // Collapses a start/end pair into one line, dropping the repeated date when an
 // event begins and ends on the same day.
 export function formatDateRange(startAt, endAt) {

@@ -2,6 +2,7 @@ import Head from "next/head";
 import Navbar from "../../src/components/Navbar";
 import Challenge from "../../src/routes/Challenge";
 import { fetchPublicCollection } from "../../src/utils/firestoreRest";
+import { SHOW_HACKATHONS } from "../../src/data/features";
 import { selectPublishedChallenges } from "../../src/utils/events";
 
 const siteUrl = "https://chil-training.co.uk";
@@ -36,6 +37,10 @@ export default function ChallengePage({ challenge, position, related }) {
 // the admin panel won't appear/update here until the next deploy rebuilds
 // the site.
 export async function getStaticPaths() {
+  // No paths are exported while the hackathon challenges are switched off
+  // (src/data/features.js), so every /challenges/* URL hits the 404 page.
+  if (!SHOW_HACKATHONS) return { paths: [], fallback: false };
+
   const challenges = selectPublishedChallenges(await fetchPublicCollection("hackathonChallenges"));
 
   return {
@@ -45,6 +50,8 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
+  if (!SHOW_HACKATHONS) return { notFound: true };
+
   const challenges = selectPublishedChallenges(await fetchPublicCollection("hackathonChallenges"));
   const index = challenges.findIndex((item) => item.id === params.challengeId);
 

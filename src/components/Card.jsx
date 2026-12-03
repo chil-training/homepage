@@ -1,4 +1,4 @@
-export default function Card({ item, featured = false }) {
+export default function Card({ item, featured = false, badge = null }) {
     return (
         <div
             className={`flex h-full min-h-64 flex-col justify-between bg-white p-6 text-left ${
@@ -9,7 +9,10 @@ export default function Card({ item, featured = false }) {
         >
             {/* Title and Description */}
             <div className="mb-4 flex-1">
-                <h3 className="mb-2 text-2xl font-bold leading-tight text-uol-blue">{item.title}</h3>
+                <div className="mb-2 flex items-start justify-between gap-3">
+                    <h3 className="text-2xl font-bold leading-tight text-uol-blue">{item.title}</h3>
+                    {badge && <span className="shrink-0">{badge}</span>}
+                </div>
                 <p className="text-sm leading-relaxed text-uol-charcoal">{item.description}</p>
             </div>
 

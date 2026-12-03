@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Navbar from "../../src/components/Navbar";
 import { EVENTS } from "../../src/data/events";
+import { SHOW_HACKATHONS } from "../../src/data/features";
 import { selectAllPublishedEvents } from "../../src/utils/events";
 import { formatDateRange } from "../../src/utils/dates";
 
@@ -70,5 +71,9 @@ export default function EventsPage({ events }) {
 }
 
 export async function getStaticProps() {
+  // The public event series is switched off until the hackathons are ready
+  // (src/data/features.js) — export the 404 page for this route instead.
+  if (!SHOW_HACKATHONS) return { notFound: true };
+
   return { props: { events: selectAllPublishedEvents(EVENTS) } };
 }

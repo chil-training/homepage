@@ -14,6 +14,12 @@ service cloud.firestore {
       allow read, write: if isAuthenticated() && request.auth.uid == userId;
     }
 
+    // Per-theme training activity (watched guides, rating, certificate). A
+    // learner owns their own progress; admins do not need to read it.
+    match /users/{userId}/progress/{themeId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+
     // Any signed-in learner can read every theme and guide. Only admins can
     // create or change them.
     match /themes/{themeId} {

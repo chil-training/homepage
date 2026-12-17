@@ -14,10 +14,36 @@ service cloud.firestore {
       allow read, write: if isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Per-theme training activity (watched guides, rating, certificate). A
-    // learner owns their own progress; admins do not need to read it.
+    function validEdi(data) {
+      return data.keys().hasOnly(['gender', 'sexualOrientation', 'ethnicOrigin', 'disability', 'postcode'])
+        && data.gender in ['Male', 'Female', 'Prefer not to say']
+        && data.sexualOrientation in ['Bisexual', 'Gay Man', 'Gay Woman/Lesbian',
+          'Heterosexual/Straight', 'Other', 'Prefer not to say']
+        && data.ethnicOrigin in ['Arab', 'Asian', 'Black', 'Mixed', 'Not known',
+          'White British', 'White - Other', 'Prefer not to say']
+        && data.disability in ['Yes', 'No', 'Prefer not to say']
+        && data.get('postcode', '') is string && data.get('postcode', '').size() <= 16;
+    }
+
+    match /edi/{userId} {
+      allow get: if isAuthenticated() && request.auth.uid == userId;
+      allow create, update: if isAuthenticated() && request.auth.uid == userId
+        && validEdi(request.resource.data);
+    }
+
     match /users/{userId}/progress/{themeId} {
-      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+      function owner() {
+        return isAuthenticated() && request.auth.uid == userId;
+      }
+      function eligible() {
+        return request.resource.data.guides is map && request.resource.data.guides.size() >= 3
+          && validEdi(get(/databases/$(database)/documents/edi/$(userId)).data);
+      }
+      allow read, delete: if owner();
+      allow create: if owner() && (!('certificate' in request.resource.data) || eligible());
+      allow update: if owner() && (
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['certificate'])
+        || eligible());
     }
 
     // Any signed-in learner can read every theme and guide. Only admins can

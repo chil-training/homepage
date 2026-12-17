@@ -95,6 +95,7 @@ const Navbar = () => {
                                         {userMeta?.nickname || user.email}
                                     </p>
                                 </div>
+                                <Link href="/profile/" className={menuItem} onClick={() => setMenuOpen(false)}>My profile</Link>
                                 <Link href="/training/" className={menuItem} onClick={() => setMenuOpen(false)}>
                                     My training
                                 </Link>

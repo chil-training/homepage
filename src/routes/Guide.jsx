@@ -7,7 +7,7 @@ import { db } from "../firebase_config";
 import Link from "next/link";
 import CPDTrainingCard from "../components/CPDTrainingCard";
 import Pill from "../components/Pill";
-import { isGuideWatched } from "../utils/progress";
+import { canRateTheme, isGuideWatched } from "../utils/progress";
 import YouTube from "react-youtube";
 import Markdown from "react-markdown";
 
@@ -78,6 +78,11 @@ const Guide = () => {
                 onEnd={handleVideoEnd}
               />
             </div>
+          )}
+          {canRateTheme(progress[theme_id]) && (
+            <Link className="font-semibold text-uol-blue underline" href={`/certificate?themeId=${theme_id}`}>
+              {progress[theme_id].certificate ? "View certificate" : "Get your certificate"}
+            </Link>
           )}
           {saveError && (
             <p role="alert" className="mx-auto mb-8 max-w-5xl border-l-4 border-uol-pink bg-uol-mist px-4 py-3 text-sm text-uol-burgundy">

@@ -1,8 +1,9 @@
+import EdiForm from "../components/EdiForm";
 import { useContext } from "react";
 import Link from "next/link";
 import { AuthContext } from "../context/AuthContext";
 import { ProgressContext } from "../context/ProgressContext";
-import { listCertificates } from "../utils/progress";
+import { listCertificates, pendingCertificates } from "../utils/progress";
 import { formatDay, timeOf } from "../utils/dates";
 import CPDTrainingCard from "../components/CPDTrainingCard";
 
@@ -26,6 +27,7 @@ const Certificates = () => {
         );
     }
 
+    const pending = pendingCertificates(progress).length > 0;
     const certificates = listCertificates(progress)
         .sort((a, b) => timeOf(b.issuedAt) - timeOf(a.issuedAt));
 
@@ -39,7 +41,8 @@ const Certificates = () => {
                 </p>
             </div>
 
-            {certificates.length === 0 ? (
+            {pending && <div className="mb-8"><EdiForm /></div>}
+            {certificates.length === 0 && !pending ? (
                 <div className="border border-uol-stone bg-uol-mist p-8">
                     <p className="text-lg font-semibold text-uol-blue">No certificates yet</p>
                     <p className="mt-2 max-w-2xl text-uol-charcoal">

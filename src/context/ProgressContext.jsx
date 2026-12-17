@@ -4,12 +4,15 @@ import {
   collection,
   doc,
   getDocs,
+  getDocFromServer,
+  runTransaction,
   serverTimestamp,
   setDoc,
 } from "firebase/firestore";
 import { AuthContext } from "./AuthContext";
 import { db } from "../firebase_config";
-import { CERTIFICATE_THRESHOLD, canRateTheme, countWatchedGuides } from "../utils/progress";
+import { CERTIFICATE_THRESHOLD, canRateTheme, pendingCertificates } from "../utils/progress";
+import { completeEdi } from "../utils/edi";
 
 // Training activity (`users/{uid}/progress/{themeId}`) changes from more than
 // one page — guide plays, theme ratings and the account menu all read it — so
@@ -23,6 +26,10 @@ export const ProgressContext = createContext({
 
 export function ProgressProvider({ children }) {
   const { user } = useContext(AuthContext);
+  return <LearnerProgress key={user?.uid} user={user}>{children}</LearnerProgress>;
+}
+
+function LearnerProgress({ user, children }) {
   const [progress, setProgress] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -54,9 +61,52 @@ export function ProgressProvider({ children }) {
     };
   }, [user]);
 
-  // Called from the player's `onEnd` event. Writes only the one guide key and
-  // merges, so finishing another guide never re-sends the whole map. Crossing
-  // CERTIFICATE_THRESHOLD issues the certificate in the same write.
+  // Keep video and rating writes independent of the EDI check. Reconcile
+  // eligible themes on login, threshold changes and successful profile saves.
+  const pending = JSON.stringify(pendingCertificates(progress));
+  const [revision, setRevision] = useState(0);
+  const [certificateStatus, setCertificateStatus] = useState("checking");
+  function refreshCertificates() {
+    setCertificateStatus("checking");
+    setRevision(n => n + 1);
+  }
+
+  useEffect(() => {
+    if (!user || pending === "[]") return;
+    let active = true;
+    async function issueCertificates() {
+      const response = await getDocFromServer(doc(db, "edi", user.uid));
+      if (!active) return;
+      if (!completeEdi(response.data())) {
+        setCertificateStatus("missing");
+        return;
+      }
+      const issued = await Promise.all(JSON.parse(pending).map(async id => {
+        const ref = doc(db, "users", user.uid, "progress", id);
+        // Concurrent tabs must preserve the original issue date.
+        const certificate = await runTransaction(db, async transaction => {
+          const data = (await transaction.get(ref)).data();
+          if (data?.certificate) return data.certificate;
+          if (!canRateTheme(data)) throw new Error("Progress changed");
+          const themeTitle = data.themeTitle || id;
+          transaction.update(ref, { certificate: { themeTitle, issuedAt: serverTimestamp() } });
+          return { themeTitle, issuedAt: Timestamp.now() };
+        });
+        return [id, certificate];
+      }));
+      if (!active) return;
+      setProgress(previous => {
+        const next = { ...previous };
+        for (const [id, certificate] of issued) next[id] = { ...next[id], certificate };
+        return next;
+      });
+    }
+    issueCertificates().catch(() => {
+      if (active) setCertificateStatus("error");
+    });
+    return () => { active = false; };
+  }, [user, pending, revision]);
+
   const recordGuideWatched = useCallback(async (themeId, guideId, themeTitle, guideTitle) => {
     if (!user || !db || !themeId || !guideId) return;
 
@@ -65,19 +115,12 @@ export function ProgressProvider({ children }) {
 
     const watchedAt = Timestamp.now();
     const watchedEntry = { watchedAt, title: guideTitle || "" };
-    const earnsCertificate = !existing?.certificate &&
-      countWatchedGuides(existing) + 1 >= CERTIFICATE_THRESHOLD;
-    const certificate = existing?.certificate ??
-      (earnsCertificate ? { issuedAt: watchedAt, themeTitle: themeTitle || themeId } : null);
-
     await setDoc(
       doc(db, "users", user.uid, "progress", themeId),
       {
         guides: { [guideId]: { watchedAt: serverTimestamp(), title: watchedEntry.title } },
         updatedAt: serverTimestamp(),
-        ...(earnsCertificate
-          ? { certificate: { issuedAt: serverTimestamp(), themeTitle: certificate.themeTitle } }
-          : {}),
+        themeTitle: themeTitle || themeId,
       },
       { merge: true }
     );
@@ -89,15 +132,11 @@ export function ProgressProvider({ children }) {
         [themeId]: {
           ...themeProgress,
           guides: { ...(themeProgress.guides ?? {}), [guideId]: watchedEntry },
-          ...(certificate ? { certificate: themeProgress.certificate ?? certificate } : {}),
         },
       };
     });
   }, [user, progress]);
 
-  // Rating is optional feedback, unlocked by the same threshold. If a learner
-  // reached the threshold before certificates existed, rating also backfills
-  // the certificate.
   const rateTheme = useCallback(async (themeId, rating, themeTitle) => {
     if (!user || !db || !themeId) return;
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
@@ -107,23 +146,14 @@ export function ProgressProvider({ children }) {
       throw new Error(`Complete ${CERTIFICATE_THRESHOLD} videos before rating this theme.`);
     }
 
-    const existingCertificate = progress[themeId]?.certificate;
     const ratedAt = Timestamp.now();
-    const certificate = existingCertificate ?? {
-      issuedAt: ratedAt,
-      themeTitle: themeTitle || themeId,
-    };
-
     await setDoc(
       doc(db, "users", user.uid, "progress", themeId),
       {
         rating,
         ratedAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
-        // Re-rating updates the score but must not re-date the certificate.
-        ...(existingCertificate
-          ? {}
-          : { certificate: { issuedAt: serverTimestamp(), themeTitle: certificate.themeTitle } }),
+        themeTitle: themeTitle || themeId,
       },
       { merge: true }
     );
@@ -134,13 +164,12 @@ export function ProgressProvider({ children }) {
         ...(prev[themeId] ?? {}),
         rating,
         ratedAt,
-        certificate: prev[themeId]?.certificate ?? certificate,
       },
     }));
   }, [user, progress]);
 
   return (
-    <ProgressContext.Provider value={{ progress, loading, recordGuideWatched, rateTheme }}>
+    <ProgressContext.Provider value={{ progress, loading, certificateStatus, refreshCertificates, recordGuideWatched, rateTheme }}>
       {children}
     </ProgressContext.Provider>
   );

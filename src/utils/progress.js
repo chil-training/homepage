@@ -1,7 +1,6 @@
 // A learner's training activity lives at users/{uid}/progress/{themeId}, one
 // document per theme. Each document holds the guides whose video they have
-// finished, the theme rating they gave, and the certificate issued once they
-// rated a theme they had seen enough of.
+// finished, the theme rating they gave, and the certificate issued after video completion and EDI submission.
 //
 // These helpers are deliberately pure so the same rules (threshold, shape)
 // apply on the guide page, the theme page, and the account menus.
@@ -25,10 +24,14 @@ export function hasCertificate(themeProgress) {
   return Boolean(themeProgress?.certificate);
 }
 
-// The evaluation (and therefore the certificate) opens once the learner has
+// The evaluation opens once the learner has
 // watched enough videos in the theme.
 export function canRateTheme(themeProgress) {
   return countWatchedGuides(themeProgress) >= CERTIFICATE_THRESHOLD;
+}
+
+export function pendingCertificates(progress) {
+  return Object.keys(progress).filter(id => canRateTheme(progress[id]) && !hasCertificate(progress[id]));
 }
 
 // Flattens the per-theme progress documents into the list shown on

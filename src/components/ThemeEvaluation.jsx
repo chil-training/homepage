@@ -22,7 +22,7 @@ const Star = ({ filled }) => (
 
 // Progress bar, theme evaluation and certificate link shown below a theme's
 // guides. Evaluation opens at CERTIFICATE_THRESHOLD watched videos; the
-// certificate is issued when that threshold is crossed.
+// certificate also requires a saved EDI response.
 export default function ThemeEvaluation({ themeId, themeTitle }) {
   const { progress, loading, rateTheme } = useContext(ProgressContext);
   const [hovered, setHovered] = useState(0);
@@ -106,18 +106,12 @@ export default function ThemeEvaluation({ themeId, themeTitle }) {
             {rating > 0 && <span className="ml-2 text-sm font-semibold text-uol-blue">{rating} / 5</span>}
           </div>
           {saving && <p className="mt-3 text-sm text-uol-grey">Saving...</p>}
-          {certificate ? (
-            <Link
-              href={`/certificate?themeId=${themeId}`}
-              className="mt-4 inline-flex bg-uol-yellow px-4 py-2 text-sm font-semibold text-uol-blue transition-colors hover:bg-uol-yellow-deep"
-            >
-              View your certificate
-            </Link>
-          ) : (
-            <p className="mt-3 text-sm text-uol-charcoal">
-              Your feedback helps us improve this theme.
-            </p>
-          )}
+          <Link
+            href={`/certificate?themeId=${themeId}`}
+            className="mt-4 inline-flex bg-uol-yellow px-4 py-2 text-sm font-semibold text-uol-blue transition-colors hover:bg-uol-yellow-deep"
+          >
+            {certificate ? "View your certificate" : "Get your certificate"}
+          </Link>
           {error && (
             <p role="alert" className="mt-4 border-l-4 border-uol-pink bg-white px-4 py-2 text-sm text-uol-burgundy">
               {error}

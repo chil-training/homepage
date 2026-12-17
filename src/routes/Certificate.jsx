@@ -1,3 +1,5 @@
+import EdiForm from "../components/EdiForm";
+import { canRateTheme } from "../utils/progress";
 import { useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -51,6 +53,10 @@ const Certificate = () => {
 
     const themeProgress = typeof themeId === "string" ? progress[themeId] : null;
     const certificate = themeProgress?.certificate;
+
+    if (!certificate && canRateTheme(themeProgress)) {
+        return <main className="mx-auto max-w-3xl px-4 py-28"><EdiForm /></main>;
+    }
 
     if (!certificate) {
         return (
